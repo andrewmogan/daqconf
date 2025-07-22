@@ -625,8 +625,12 @@ def generate_readout(
         triggerPrimitives = db.get_dal(class_name="Service", uid="triggerPrimitives")
 
         # Action Plans
-        readout_start = db.get_dal(class_name="ActionPlan", uid="readout-start")
-        readout_stop = db.get_dal(class_name="ActionPlan", uid="readout-stop")
+        if tpg_enabled:
+            readout_start = db.get_dal(class_name="ActionPlan", uid="readout-start-tpg")
+            readout_stop = db.get_dal(class_name="ActionPlan", uid="readout-stop-tpg")
+        else:
+            readout_start = db.get_dal(class_name="ActionPlan", uid="readout-start")
+            readout_stop = db.get_dal(class_name="ActionPlan", uid="readout-stop")
 
         ru = dal.ReadoutApplication(
             f"ru-{connection.id}",
